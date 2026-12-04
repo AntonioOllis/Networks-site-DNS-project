@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main>
+      <h1>Real Site</h1>
+      <p>Please login in this real site</p>
+      <p>This site is only slightly real, nothing input is saved</p>
+
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="off" placeholder="you@example.com">
+
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="new-password" placeholder="Enter your password">
+
+      <button id="sign-in" type="button">Sign in</button>
+      <p id="message" aria-live="polite"></p>
+    </main>
+    <script>
+      document.querySelector("#sign-in").addEventListener("click", () => {
+        document.querySelector("#message").textContent =
+          "Thanks for logging in, but this does nothing";
+      });
+    </script>
+  </body>
+</html>

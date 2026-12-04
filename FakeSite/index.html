@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main>
+      <h1 id="site-title">Real Site</h1>
+      <p id="login-copy">Please login in this real site</p>
+      <p id="disclaimer">This site is only slightly real, nothing input is saved</p>
+
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="off" placeholder="you@example.com">
+
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="new-password" placeholder="Enter your password">
+
+      <button id="sign-in" type="button">Sign in</button>
+      <p id="message" aria-live="polite"></p>
+    </main>
+
+    <dialog id="message-dialog" aria-labelledby="dialog-title">
+      <h2 id="dialog-title">Message</h2>
+      <p>You were fooled, this site is fake and I now have your fake login!</p>
+      <button id="close-dialog" type="button">Close</button>
+    </dialog>
+
+    <script>
+      const messageDialog = document.querySelector("#message-dialog");
+
+      document.querySelector("#sign-in").addEventListener("click", () => {
+        document.querySelector("#site-title").textContent = "Fake Site";
+        document.querySelector("#login-copy").textContent =
+          "Please login in this fake site";
+        document.querySelector("#disclaimer").textContent =
+          "This site is absolutely fake, you were fooled";
+        messageDialog.showModal();
+      });
+
+      document.querySelector("#close-dialog").addEventListener("click", () => {
+        messageDialog.close();
+      });
+    </script>
+  </body>
+</html>
